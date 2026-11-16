@@ -10,6 +10,7 @@
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<script>document.documentElement.classList.add("js")</script>
 <meta name="theme-color" content="#131C18">
  
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -156,6 +157,25 @@ nav ul a:hover{color:var(--accent)}
 .btn.ghost{background:transparent;color:var(--fg)}
 .btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
  
+/* portrait */
+.portrait{
+  margin:0;
+  width:100%;
+  max-width:400px;
+  justify-self:center;
+  background:var(#0E1412);
+  /* background:var(--accent-soft); */
+  border:1px solid var(--line);
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 18px 40px -24px rgba(20,40,30,.35);
+}
+.portrait img{display:block;width:100%;height:auto}
+
+/* building section */
+.building .flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.building .flow-item:nth-child(2){border-top:0}
+
 /* system card */
 .system-card{
   background:var(--surface);
@@ -187,7 +207,7 @@ nav ul a:hover{color:var(--accent)}
   gap:12px;
   align-items:start;
   padding:11px 0;
-  border-top:1px solid var(--line);
+  /* border-top:1px solid var(--line); */
 }
 .flow-item:first-child{border-top:0}
 .flow-num{
@@ -304,6 +324,11 @@ section{padding-block:58px;border-top:1px solid var(--line)}
   display:flex;
   flex-direction:column;
   gap:11px;
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.proj:hover{
+  border-color:var(--accent);
+  box-shadow:0 18px 36px -22px rgba(20,40,30,.4);
 }
 .proj.feature{
   grid-column:1/-1;
@@ -450,6 +475,8 @@ footer{
  
 @media (max-width:860px){
   .hero{grid-template-columns:1fr;padding-block:48px}
+  .building .flow{grid-template-columns:1fr}
+  .building .flow-item:nth-child(2){border-top:1px solid var(--line)}
   .sec-head,.body-col{grid-template-columns:1fr;gap:10px}
   .projects,.facts,.approach,.skill-groups,.stats,.case-grid{grid-template-columns:1fr}
   .proj.feature{grid-column:auto}
@@ -464,6 +491,116 @@ footer{
     from{opacity:.2;transform:translateY(5px)}
     to{opacity:1;transform:none}
   }
+}
+@media (prefers-reduced-motion:no-preference){
+  .proj:hover{transform:translateY(-4px)}
+  .chip{transition:transform .2s ease}
+  .proj:hover .chip{transform:translateY(-1px)}
+
+  /* scroll reveal: cards rise in, then their chips pop in one by one */
+  .js .proj{opacity:0}
+  .js .proj.in{
+    opacity:1;
+    animation:rise .65s cubic-bezier(.2,.7,.2,1) backwards;
+    animation-delay:calc(var(--i,0)*100ms);
+  }
+  .js .proj.in .chip{
+    animation:pop .4s cubic-bezier(.2,.8,.3,1.3) backwards;
+    animation-delay:calc(var(--i,0)*100ms + 300ms + var(--c,0)*50ms);
+  }
+  .js .proj.in .case-box{
+    animation:rise .55s cubic-bezier(.2,.7,.2,1) backwards;
+    animation-delay:calc(var(--i,0)*100ms + 200ms + var(--c,0)*90ms);
+  }
+  @keyframes rise{
+    from{opacity:0;transform:translateY(26px)}
+    to{opacity:1;transform:none}
+  }
+  @keyframes pop{
+    from{opacity:0;transform:scale(.7)}
+    to{opacity:1;transform:none}
+  }
+}
+@media (prefers-reduced-motion:no-preference){
+  /* experience timeline: the line fills as you scroll, entries slide in, dots light up */
+  .log{position:relative}
+  .log::after{
+    content:"";
+    position:absolute;
+    left:-2px;
+    top:0;
+    width:2px;
+    height:calc(var(--p,0)*100%);
+    background:var(--accent);
+    border-radius:2px;
+  }
+  .log li::before{transition:background-color .4s ease,border-color .4s ease,transform .3s ease}
+  .log>li:hover::before{transform:scale(1.25);border-color:var(--accent)}
+  .js .log>li{opacity:0}
+  .js .log>li.in{
+    opacity:1;
+    animation:slide .7s cubic-bezier(.2,.7,.2,1) backwards;
+  }
+  .js .log>li.in::before{
+    background:var(--accent);
+    border-color:var(--accent);
+    animation:dot .5s cubic-bezier(.2,.8,.3,1.4) .15s backwards;
+  }
+  .js .log>li.now.in::before{
+    animation:dot .5s cubic-bezier(.2,.8,.3,1.4) .15s backwards,pulse 2.4s ease-out 1s infinite;
+  }
+  .js .log>li.in ul li{
+    animation:slide .5s cubic-bezier(.2,.7,.2,1) backwards;
+    animation-delay:calc(.25s + var(--b,0)*70ms);
+  }
+  @keyframes slide{
+    from{opacity:0;transform:translateX(-18px)}
+    to{opacity:1;transform:none}
+  }
+  @keyframes dot{
+    from{transform:scale(0)}
+    to{transform:scale(1)}
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(42,85,224,.45)}
+    70%,100%{box-shadow:0 0 0 10px rgba(42,85,224,0)}
+  }
+}
+@media (prefers-reduced-motion:no-preference){
+  /* approach: steps rise in one after another, a progress bar sweeps across each */
+  .approach article{
+    position:relative;
+    overflow:hidden;
+    transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+  }
+  .approach article::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0;
+    width:100%;
+    height:3px;
+    background:var(--accent);
+    transform:scaleX(0);
+    transform-origin:left;
+  }
+  .approach article:hover{
+    transform:translateY(-4px);
+    border-color:var(--accent);
+    box-shadow:0 18px 36px -22px rgba(20,40,30,.4);
+  }
+  .approach .label{transition:color .25s ease,letter-spacing .25s ease}
+  .approach article:hover .label{color:var(--accent);letter-spacing:.16em}
+  .js .approach article{opacity:0}
+  .js .approach.in article{
+    opacity:1;
+    animation:rise .65s cubic-bezier(.2,.7,.2,1) backwards;
+    animation-delay:calc(var(--i,0)*140ms);
+  }
+  /* .js .approach.in article::before{
+    transform:scaleX(1);
+    transition:transform .8s cubic-bezier(.3,.7,.2,1) calc(var(--i,0)*140ms + 350ms);
+  } */
 }
 </style>
 </head>
@@ -495,6 +632,12 @@ footer{
     </div>
   </div>
  
+  <figure class="portrait">
+    <img src="headshot.png" width="750" height="900" alt="Portrait of Vishal Kumar Singh in a black suit">
+  </figure>
+</header>
+
+<section id="building" class="building">
   <div class="system-card" aria-label="Example product workflow from Pub2Post">
     <div class="card-title">
       <span class="label">What I like building</span>
@@ -540,7 +683,7 @@ footer{
       <span>end-to-end ownership</span>
     </div>
   </div>
-</header>
+</section>
  
 <section id="about" class="about">
   <div class="sec-head">
@@ -896,6 +1039,76 @@ footer{
 <footer>© 2026 Vishal Kumar Singh</footer>
 </div>
  
+<script>
+(function(){
+  var cards = document.querySelectorAll('.projects .proj');
+  cards.forEach(function(card, i){
+    card.style.setProperty('--i', card.classList.contains('feature') ? 0 : (i - 1) % 2);
+    ['.chip', '.case-box'].forEach(function(sel){
+      card.querySelectorAll(sel).forEach(function(el, n){
+        el.style.setProperty('--c', n);
+      });
+    });
+  });
+  if(!('IntersectionObserver' in window)){
+    cards.forEach(function(c){ c.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+  cards.forEach(function(c){ io.observe(c); });
+})();
+</script>
+<script>
+(function(){
+  var log = document.querySelector('.log');
+  if(!log) return;
+  var items = log.querySelectorAll(':scope > li');
+  items.forEach(function(li){
+    li.querySelectorAll('ul li').forEach(function(b, n){ b.style.setProperty('--b', n); });
+  });
+
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:.15, rootMargin:'0px 0px -40px 0px'});
+    items.forEach(function(li){ io.observe(li); });
+  } else {
+    items.forEach(function(li){ li.classList.add('in'); });
+  }
+
+  /* scroll-linked fill for the timeline line */
+  var ticking = false;
+  function update(){
+    var r = log.getBoundingClientRect();
+    var p = (window.innerHeight * .6 - r.top) / r.height;
+    log.style.setProperty('--p', Math.min(1, Math.max(0, p)).toFixed(3));
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){
+    if(!ticking){ ticking = true; requestAnimationFrame(update); }
+  }, {passive:true});
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+<script>
+(function(){
+  var box = document.querySelector('.approach');
+  if(!box) return;
+  box.querySelectorAll('article').forEach(function(a, i){ a.style.setProperty('--i', i); });
+  if(!('IntersectionObserver' in window)){ box.classList.add('in'); return; }
+  var io = new IntersectionObserver(function(entries){
+    if(entries[0].isIntersecting){ box.classList.add('in'); io.disconnect(); }
+  }, {threshold:.2, rootMargin:'0px 0px -40px 0px'});
+  io.observe(box);
+})();
+</script>
 <script>
 document.getElementById('copy-btn').addEventListener('click', function(){
   var text = document.getElementById('mail').textContent.trim();
