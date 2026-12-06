@@ -36,6 +36,9 @@
   --on-green-muted:#C3CFC0;
   --tomato-lite:#F39A84;
   --pulse:196,53,28;
+  --venn-g:38,78,55;
+  --venn-o:150,128,80;
+  --venn-ob:#A89466;
   --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
   --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -55,6 +58,9 @@
     --green-soft:#21402E;
     --chip-fg:#A9D8BC;
     --pulse:240,105,75;
+    --venn-g:120,200,150;
+    --venn-o:241,234,219;
+    --venn-ob:#8FA394;
     color-scheme:dark;
   }
 }
@@ -72,6 +78,9 @@
   --green-soft:#21402E;
   --chip-fg:#A9D8BC;
   --pulse:240,105,75;
+    --venn-g:120,200,150;
+    --venn-o:241,234,219;
+    --venn-ob:#8FA394;
   color-scheme:dark;
 }
 
@@ -272,16 +281,62 @@ section{padding-block:58px;border-top:1px solid var(--line)}
 .body-col>*{min-width:0}
  
 /* about */
+.about-grid{
+  display:grid;
+  grid-template-columns:minmax(260px,420px) 1fr;
+  gap:56px;
+  align-items:start;
+}
+.venn-wrap{position:sticky;top:24px}
+.venn{position:relative;width:100%;aspect-ratio:1}
+.vc{
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:50%;
+  aspect-ratio:1;
+  border-radius:50%;
+  border:1.5px solid;
+  will-change:transform;
+}
+.vc b{position:absolute;font:600 15px var(--display);letter-spacing:.01em}
+.vc1{background:rgba(var(--pulse),.2);border-color:var(--accent)}
+.vc1 b{left:16%;top:30%;color:var(--accent)}
+.vc2{background:rgba(var(--venn-g),.24);border-color:var(--green)}
+.vc2 b{right:12%;top:30%;color:var(--fg)}
+.vc3{background:rgba(var(--venn-o),.22);border-color:var(--venn-ob)}
+.vc3 b{left:50%;bottom:14%;transform:translateX(-50%);color:var(--fg)}
+.v-core{
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:14px;
+  height:14px;
+  margin:-7px 0 0 -7px;
+  border-radius:50%;
+  background:var(--accent);
+  opacity:var(--core,0);
+  transform:scale(var(--core,0));
+  box-shadow:0 0 0 5px var(--bg),0 0 0 6px var(--accent);
+}
+.about-text{min-width:0}
+.about h2{
+  font-size:clamp(30px,4.4vw,48px);
+  font-weight:800;
+  letter-spacing:-.03em;
+  line-height:1.05;
+  margin:10px 0 24px;
+}
 .about p{
-  font-size:18px;
-  max-width:68ch;
-  margin:0 0 20px;
+  font-size:19px;
+  max-width:36em;
+  margin:0 0 18px;
 }
 .skill-groups{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:18px;
-  margin-top:26px;
+  margin-top:40px;
 }
 .skill-group{
   background:var(--surface);
@@ -303,30 +358,31 @@ section{padding-block:58px;border-top:1px solid var(--line)}
   background:var(--bg);
 }
 .stats{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:18px;
-  margin-top:22px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px 36px;
+  margin-top:30px;
+  padding-top:24px;
+  border-top:1px solid var(--line);
 }
-.stat{
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:18px;
-}
+.stat{display:flex;align-items:baseline;gap:12px}
 .stat strong{
-  display:block;
   font-family:var(--display);
-  font-size:30px;
-  line-height:1;
+  font-size:clamp(22px,3vw,30px);
+  font-weight:600;
+  white-space:nowrap;
 }
 .stat small{
-  display:block;
   color:var(--muted);
-  margin-top:8px;
   font-size:13px;
+  max-width:22ch;
+  line-height:1.35;
 }
- 
+@media (prefers-reduced-motion:no-preference){
+  .venn{animation:drift 7s ease-in-out infinite}
+  @keyframes drift{50%{transform:translateY(-8px)}}
+}
+
 /* projects */
 .projects{
   display:grid;
@@ -367,8 +423,8 @@ section{padding-block:58px;border-top:1px solid var(--line)}
 .title-link .arrow{font-size:.62em;color:var(--accent);transition:transform .15s ease}
 .title-link:hover{color:var(--accent);text-decoration:underline;text-decoration-thickness:2px}
 .title-link:hover .arrow{transform:translate(2px,-2px)}
-.log .at a.title-link b{color:inherit}
-.log .at a.title-link:hover b{color:var(--accent)}
+.p-card .at a.title-link b{color:inherit}
+.p-card .at a.title-link:hover b{color:var(--accent)}
 .proj .when{
   font-family:var(--mono);
   font-size:12px;
@@ -404,35 +460,6 @@ section{padding-block:58px;border-top:1px solid var(--line)}
   line-height:1.55;
 }
  
-/* experience log */
-.log{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
-.log li{position:relative;padding:0 0 40px 28px}
-.log li:last-child{padding-bottom:0}
-.log li::before{
-  content:"";
-  position:absolute;
-  left:-7px;
-  top:7px;
-  width:12px;
-  height:12px;
-  border-radius:50%;
-  background:var(--bg);
-  border:2px solid var(--muted);
-}
-.log li.now::before{background:var(--accent);border-color:var(--accent)}
-.log .when{
-  font-family:var(--mono);
-  font-size:12.5px;
-  color:var(--muted);
-  font-variant-numeric:tabular-nums;
-}
-.log h3{font-size:22px;font-weight:600;margin:4px 0 2px}
-.log .at{color:var(--muted);font-size:15px;margin-bottom:10px}
-.log .at b{color:var(--fg);font-weight:500}
-.log ul{margin:0;padding-left:18px;max-width:68ch}
-.log ul li{padding:0 0 6px;position:static}
-.log ul li::before{display:none}
- 
 /* approach */
 .approach{
   display:grid;
@@ -451,7 +478,7 @@ section{padding-block:58px;border-top:1px solid var(--line)}
 /* education */
 .facts{
   display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-template-columns:repeat(3,minmax(0,1fr));
   gap:22px;
 }
 .facts h3{font-size:18px;font-weight:600;margin:6px 0 4px}
@@ -492,6 +519,8 @@ footer{
  
 @media (max-width:860px){
   .hero{grid-template-columns:1fr;padding-block:48px}
+  .about-grid{grid-template-columns:1fr;gap:28px}
+  .venn-wrap{position:static;max-width:340px;margin-inline:auto;width:100%}
   .building .flow{grid-template-columns:1fr}
   .building .flow-item:nth-child(2){border-top:1px solid var(--line)}
   .sec-head,.body-col{grid-template-columns:1fr;gap:10px}
@@ -539,51 +568,6 @@ footer{
   }
 }
 @media (prefers-reduced-motion:no-preference){
-  /* experience timeline: the line fills as you scroll, entries slide in, dots light up */
-  .log{position:relative}
-  .log::after{
-    content:"";
-    position:absolute;
-    left:-2px;
-    top:0;
-    width:2px;
-    height:calc(var(--p,0)*100%);
-    background:var(--accent);
-    border-radius:2px;
-  }
-  .log li::before{transition:background-color .4s ease,border-color .4s ease,transform .3s ease}
-  .log>li:hover::before{transform:scale(1.25);border-color:var(--accent)}
-  .js .log>li{opacity:0}
-  .js .log>li.in{
-    opacity:1;
-    animation:slide .7s cubic-bezier(.2,.7,.2,1) backwards;
-  }
-  .js .log>li.in::before{
-    background:var(--accent);
-    border-color:var(--accent);
-    animation:dot .5s cubic-bezier(.2,.8,.3,1.4) .15s backwards;
-  }
-  .js .log>li.now.in::before{
-    animation:dot .5s cubic-bezier(.2,.8,.3,1.4) .15s backwards,pulse 2.4s ease-out 1s infinite;
-  }
-  .js .log>li.in ul li{
-    animation:slide .5s cubic-bezier(.2,.7,.2,1) backwards;
-    animation-delay:calc(.25s + var(--b,0)*70ms);
-  }
-  @keyframes slide{
-    from{opacity:0;transform:translateX(-18px)}
-    to{opacity:1;transform:none}
-  }
-  @keyframes dot{
-    from{transform:scale(0)}
-    to{transform:scale(1)}
-  }
-  @keyframes pulse{
-    0%{box-shadow:0 0 0 0 rgba(var(--pulse),.45)}
-    70%,100%{box-shadow:0 0 0 10px rgba(var(--pulse),0)}
-  }
-}
-@media (prefers-reduced-motion:no-preference){
   /* approach: steps rise in one after another, a progress bar sweeps across each */
   .approach article{
     position:relative;
@@ -620,117 +604,105 @@ footer{
   } */
 }
 
-/* experience as a pinned, sideways timeline (desktop only; JS adds .hs-on) */
-.hs-meta{display:none}
-.hs-on{padding-block:0}
-.hs-on .hs-pin{
-  position:sticky;
-  top:0;
-  height:100vh;
-  display:flex;
-  flex-direction:column;
-  padding-block:24px;
-  overflow:hidden;
-}
-.hs-on .sec-head{margin-top:auto;margin-bottom:22px}
-.hs-on .body-col{
-  display:block;
-  flex-shrink:0;
-  overflow:hidden;
-  margin-inline:-16px;
-  padding:6px 16px 10px;
-}
-.hs-on .body-col>span{display:none}
-.hs-on .log{
-  display:flex;
-  gap:28px;
-  width:max-content;
-  position:relative;
-  padding-top:38px;
-  border-left:0;
-  will-change:transform;
-}
-.hs-on .log::before{
+/* experience: centre path */
+.path-wrap{position:relative;padding-block:8px 14px}
+.p-line{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--line)}
+.p-fill{position:absolute;left:0;top:0;width:100%;height:var(--fill,0px);background:var(--accent)}
+.p-fill::after{
   content:"";
   position:absolute;
-  left:0;
-  right:0;
-  top:11px;
-  height:2px;
-  background:var(--line);
-}
-.hs-on .log::after{
-  content:"";
-  position:absolute;
-  left:0;
-  top:11px;
-  width:var(--fill,0px);
-  height:2px;
+  left:50%;
+  bottom:-8px;
+  width:16px;
+  height:16px;
+  margin-left:-8px;
+  border-radius:50%;
   background:var(--accent);
-  border-radius:2px;
+  box-shadow:0 0 0 5px var(--bg),0 0 0 6px var(--accent);
 }
-.hs-on .log>li,
-.hs-on .log>li:last-child{
-  flex:0 0 clamp(360px,70vw,780px);
+.p-list{list-style:none;margin:0;padding:0}
+.p-item{
+  position:relative;
   display:grid;
-  grid-template-columns:190px 1fr;
-  grid-template-rows:auto auto 1fr;
-  column-gap:28px;
-  align-content:start;
-  padding:22px;
+  grid-template-columns:1fr 1fr;
+  column-gap:64px;
+  align-items:start;
+  margin-bottom:clamp(40px,10vh,96px);
+}
+.p-item:last-child{margin-bottom:0}
+.p-card{
+  grid-column:1;
   background:var(--surface);
   border:1px solid var(--line);
-  border-radius:14px;
-  opacity:.45;
-  transition:opacity .4s ease,border-color .4s ease,box-shadow .4s ease;
+  border-radius:16px;
+  padding:24px;
+  box-shadow:0 20px 36px -26px rgba(20,40,30,.4);
+  will-change:transform,opacity;
 }
-.hs-on .log>li.focus{
-  opacity:1;
-  border-color:var(--accent);
-  box-shadow:0 18px 36px -22px rgba(20,40,30,.4);
-}
-.hs-on .log>li::before{
-  left:0;
-  top:-33px;
-  background:var(--bg);
-  border-color:var(--muted);
-}
-.hs-on .log>li.lit::before{background:var(--accent);border-color:var(--accent)}
-.hs-on .log>li.now::before{animation:pulse 2.4s ease-out infinite}
-.hs-on .hs-meta{
-  display:flex;
-  align-items:center;
-  gap:16px;
-  margin-top:20px;
-  margin-bottom:auto;
-  font:12px var(--mono);
+.p-date{
+  grid-column:2;
+  grid-row:1;
+  padding-top:22px;
+  font:500 clamp(18px,2.4vw,26px) var(--mono);
   color:var(--muted);
+  font-variant-numeric:tabular-nums;
 }
-.hs-count{color:var(--fg);font-variant-numeric:tabular-nums}
-.hs-bar{flex:1;height:2px;background:var(--line);position:relative;overflow:hidden;border-radius:2px}
-.hs-bar i{position:absolute;inset:0 auto 0 0;width:calc(var(--t,0)*100%);background:var(--accent)}
-.hs-hint{white-space:nowrap}
+.p-item.right .p-card{grid-column:2}
+.p-item.right .p-date{grid-column:1;text-align:right}
+.p-node{
+  position:absolute;
+  left:50%;
+  top:30px;
+  width:14px;
+  height:14px;
+  margin-left:-7px;
+  border-radius:50%;
+  background:var(--bg);
+  border:2px solid var(--muted);
+  transition:background .3s ease,border-color .3s ease,transform .3s ease;
+}
+.p-item.lit .p-node{background:var(--accent);border-color:var(--accent);transform:scale(1.25)}
+.p-item.lit .p-date{color:var(--fg)}
+.p-card .when{font:12.5px var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.p-card h3{font-size:22px;font-weight:600;line-height:1.2;margin:6px 0 2px}
+.p-card .at{color:var(--muted);font-size:15px;margin-bottom:10px}
+.p-card .at b{color:var(--fg);font-weight:500}
+.p-card ul{margin:0;padding-left:18px}
+.p-card ul li{padding:0 0 7px}
+.p-card ul li::marker{color:var(--accent)}
+.p-card.now{background:var(--green);border-color:var(--green);color:var(--on-green)}
+.p-card.now .when,
+.p-card.now .at{color:var(--on-green-muted)}
+.p-card.now .at b{color:var(--on-green)}
+.p-card.now ul li::marker{color:var(--tomato-lite)}
+.p-card.now .title-link .arrow{color:var(--tomato-lite)}
+.now-dot{
+  display:inline-block;
+  width:8px;
+  height:8px;
+  margin-right:8px;
+  border-radius:50%;
+  background:var(--tomato-lite);
+  vertical-align:1px;
+}
 @media (prefers-reduced-motion:no-preference){
+  .now-dot{animation:pulse 2.4s ease-out infinite}
   @keyframes pulse{
     0%{box-shadow:0 0 0 0 rgba(var(--pulse),.45)}
-    70%,100%{box-shadow:0 0 0 10px rgba(var(--pulse),0)}
+    70%,100%{box-shadow:0 0 0 9px rgba(var(--pulse),0)}
   }
 }
-
-.hs-on .log>li ul{grid-column:2;grid-row:1 / span 3;max-width:none}
+@media (max-width:860px){
+  .p-line{left:10px}
+  .p-item,.p-item.right{grid-template-columns:1fr;padding-left:34px}
+  .p-card,.p-item.right .p-card{grid-column:1;grid-row:2}
+  .p-date,.p-item.right .p-date{grid-column:1;grid-row:1;text-align:left;padding:0 0 8px}
+  .p-node{left:10px}
+}
 
 /* palette overrides */
 .chip{background:var(--green-soft);color:var(--chip-fg)}
 .stat strong{color:var(--accent)}
-.hs-on .log>li.focus{
-  background:var(--green);
-  border-color:var(--green);
-  color:var(--on-green);
-}
-.hs-on .log>li.focus .when,
-.hs-on .log>li.focus .at{color:var(--on-green-muted)}
-.hs-on .log>li.focus .at b{color:var(--on-green)}
-.hs-on .log>li.focus .title-link .arrow{color:var(--tomato-lite)}
 section.contact{
   background:var(--green);
   color:var(--on-green);
@@ -836,67 +808,72 @@ section.contact{
 </section>
  
 <section id="about" class="about">
-  <div class="sec-head">
-    <span class="label">About</span>
-    <h2>I work where product, engineering and AI meet.</h2>
-  </div>
- 
-  <div class="body-col">
-    <span></span>
- 
-    <div>
+  <div class="about-grid">
+    <div class="venn-wrap">
+      <div class="venn" id="venn" role="img" aria-label="Three circles labelled Product, Engineering and AI, drawing together as you scroll">
+        <div class="vc vc1"><b>Product</b></div>
+        <div class="vc vc2"><b>Engineering</b></div>
+        <div class="vc vc3"><b>AI</b></div>
+        <span class="v-core"></span>
+      </div>
+    </div>
+
+    <div class="about-text">
+      <span class="label">About</span>
+      <h2>I work where product, engineering and AI meet.</h2>
+
       <p>I'm a product-minded full-stack engineer with experience building web products for teams in the US and India. I enjoy taking ambiguous product problems, understanding the user and technical constraints, and turning them into reliable features that can actually ship.</p>
- 
+
       <p>My strongest work tends to sit at the intersection of AI workflows, content creation, social publishing, analytics, audio, integrations and automation. I care about both the experience users see and the systems that make that experience dependable.</p>
- 
-      <div class="skill-groups">
-        <div class="skill-group">
-          <h3>Product & AI</h3>
-          <div class="stack">
-            <span>AI workflows</span>
-            <span>Product thinking</span>
-            <span>UX flows</span>
-            <span>Generative AI</span>
-            <span>Text-to-speech</span>
-            <span>Analytics</span>
-            <span>Automation</span>
-            <span>API integrations</span>
-          </div>
-        </div>
- 
-        <div class="skill-group">
-          <h3>Engineering</h3>
-          <div class="stack">
-            <span>Next.js</span>
-            <span>TypeScript</span>
-            <span>React</span>
-            <span>JavaScript</span>
-            <span>Node.js</span>
-            <span>Python</span>
-            <span>tRPC</span>
-            <span>Prisma</span>
-            <span>SQL</span>
-            <span>AWS</span>
-            <span>Firebase</span>
-            <span>Tailwind CSS</span>
-          </div>
-        </div>
+    </div>
+  </div>
+
+  <div class="skill-groups">
+    <div class="skill-group">
+      <h3>Product & AI</h3>
+      <div class="stack">
+        <span>AI workflows</span>
+        <span>Product thinking</span>
+        <span>UX flows</span>
+        <span>Generative AI</span>
+        <span>Text-to-speech</span>
+        <span>Analytics</span>
+        <span>Automation</span>
+        <span>API integrations</span>
       </div>
- 
-      <div class="stats">
-        <div class="stat">
-          <strong>3+ yrs</strong>
-          <small>professional product engineering experience</small>
-        </div>
-        <div class="stat">
-          <strong>AI-first</strong>
-          <small>experience across generative content, TTS and automation</small>
-        </div>
-        <div class="stat">
-          <strong>End-to-end</strong>
-          <small>from product requirement to implementation, testing and launch</small>
-        </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>Engineering</h3>
+      <div class="stack">
+        <span>Next.js</span>
+        <span>TypeScript</span>
+        <span>React</span>
+        <span>JavaScript</span>
+        <span>Node.js</span>
+        <span>Python</span>
+        <span>tRPC</span>
+        <span>Prisma</span>
+        <span>SQL</span>
+        <span>AWS</span>
+        <span>Firebase</span>
+        <span>Tailwind CSS</span>
       </div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <strong>3+ yrs</strong>
+      <small>professional product engineering experience</small>
+    </div>
+    <div class="stat">
+      <strong>AI-first</strong>
+      <small>experience across generative content, TTS and automation</small>
+    </div>
+    <div class="stat">
+      <strong>End-to-end</strong>
+      <small>from product requirement to implementation, testing and launch</small>
     </div>
   </div>
 </section>
@@ -1055,53 +1032,65 @@ section.contact{
   </div>
 </section>
  
-<section id="experience" class="hscroll">
-  <div class="hs-pin">
+<section id="experience">
   <div class="sec-head">
     <span class="label">Experience</span>
     <h2>Where I've worked.</h2>
   </div>
- 
-  <div class="body-col">
-    <span></span>
- 
-    <ol class="log">
-      <li>
-        <div class="when">Jan 2023 – May 2023</div>
-        <h3>Frontend Developer</h3>
-        <div class="at"><b>Inspektlabs</b></div>
+
+  <div class="path-wrap" id="path">
+    <div class="p-line" aria-hidden="true"><div class="p-fill" id="pFill"></div></div>
+    <ol class="p-list">
+      <li class="p-item">
+        <span class="p-node"></span>
+        <article class="p-card">
+          <div class="when">Jan 2023 – May 2023</div>
+          <h3>Frontend Developer</h3>
+          <div class="at"><b>Inspektlabs</b></div>
         <ul>
           <li>Built a Flask-based PDF generation flow that improved document generation performance.</li>
           <li>Collaborated with backend engineers on Python services and SQL-based data storage.</li>
         </ul>
+        </article>
+        <div class="p-date">Jan 2023 – May 2023</div>
       </li>
 
-      <li>
-        <div class="when">Jun 2023 – Oct 2023</div>
-        <h3>Frontend Developer</h3>
-        <div class="at"><b>Cuisine Captain</b></div>
+      <li class="p-item right">
+        <span class="p-node"></span>
+        <article class="p-card">
+          <div class="when">Jun 2023 – Oct 2023</div>
+          <h3>Frontend Developer</h3>
+          <div class="at"><b>Cuisine Captain</b></div>
         <ul>
           <li>Built a SaaS application for real-time analytics, AI menu planning and demand forecasting.</li>
           <li>Implemented GenAI-assisted menu creation.</li>
           <li>Integrated POS and analytics services for operational reporting.</li>
         </ul>
+        </article>
+        <div class="p-date">Jun 2023 – Oct 2023</div>
       </li>
 
-      <li>
-        <div class="when">Oct 2023 – Oct 2024</div>
-        <h3>Full-Stack Developer</h3>
-        <div class="at"><a class="title-link" href="https://www.joboxhire.com/" target="_blank" rel="noopener"><b>Jobox Hire</b><span class="arrow" aria-hidden="true">↗</span></a> · Bangalore</div>
+      <li class="p-item">
+        <span class="p-node"></span>
+        <article class="p-card">
+          <div class="when">Oct 2023 – Oct 2024</div>
+          <h3>Full-Stack Developer</h3>
+          <div class="at"><a class="title-link" href="https://www.joboxhire.com/" target="_blank" rel="noopener"><b>Jobox Hire</b><span class="arrow" aria-hidden="true">↗</span></a> · Bangalore</div>
         <ul>
           <li>Built and maintained product features using Next.js, Tailwind CSS, Firebase, tRPC and Prisma.</li>
           <li>Introduced tRPC for client-server communication and improved development ergonomics.</li>
           <li>Worked with cross-functional teams to translate business requirements into shipped features.</li>
         </ul>
+        </article>
+        <div class="p-date">Oct 2023 – Oct 2024</div>
       </li>
 
-      <li class="now">
-        <div class="when">Oct 2024 – Present</div>
-        <h3>Software Developer</h3>
-        <div class="at"><b>EditorAIpro</b> · California, USA</div>
+      <li class="p-item right">
+        <span class="p-node"></span>
+        <article class="p-card now">
+          <div class="when"><span class="now-dot"></span>Oct 2024 – Present</div>
+          <h3>Software Developer</h3>
+          <div class="at"><b>EditorAIpro</b> · California, USA</div>
         <ul>
           <li>Build and improve product workflows across AI content generation, audio, social publishing, scheduling, analytics and creative tools.</li>
           <li>Integrated multiple social platforms and third-party services into Pub2Post.</li>
@@ -1110,15 +1099,10 @@ section.contact{
           <li>Built social scheduling and calendar experiences with timezone-aware behavior and inline AI editing.</li>
           <li>Contributed across frontend, backend, product requirements, debugging and release validation.</li>
         </ul>
+        </article>
+        <div class="p-date">Oct 2024 – Present</div>
       </li>
     </ol>
-  </div>
-
-  <div class="hs-meta" aria-hidden="true">
-    <span class="hs-count">1 / 4</span>
-    <span class="hs-bar"><i></i></span>
-    <span class="hs-hint">scroll to move through the timeline</span>
-  </div>
   </div>
 </section>
  
@@ -1164,7 +1148,7 @@ section.contact{
   <div class="facts">
     <div>
       <span class="label">2027 – 2029</span>
-      <h3>MBA in Generative AI and Product Management</h3>
+      <h3>MBA in Generative AI &amp; Product Management</h3>
       <p>Indian Institute of Technology Patna (IIT Patna)</p>
     </div>
 
@@ -1173,13 +1157,7 @@ section.contact{
       <h3>B.Tech, Information Technology</h3>
       <p>Techno India College of Technology, Kolkata</p>
     </div>
- 
-    <div>
-      <span class="label">2018 – 2019</span>
-      <h3>Intermediate</h3>
-      <p>Saraswati Vidya Mandir, Munger, Bihar</p>
-    </div>
- 
+  
     <div>
       <span class="label">Location</span>
       <h3>India · remote-friendly</h3>
@@ -1228,99 +1206,38 @@ section.contact{
 </script>
 <script>
 (function(){
-  var section = document.getElementById('experience');
-  var pin = section && section.querySelector('.hs-pin');
-  var log = section && section.querySelector('.log');
-  if(!log) return;
-  var body = log.parentNode;
-  var items = Array.prototype.slice.call(log.querySelectorAll(':scope > li'));
-  var count = section.querySelector('.hs-count');
-  var bar = section.querySelector('.hs-bar');
-  var n = items.length;
-  var desktop = window.matchMedia('(min-width:861px)');
+  var path = document.getElementById('path');
+  if(!path) return;
+  var fill = document.getElementById('pFill');
+  var items = path.querySelectorAll('.p-item');
   var calm = window.matchMedia('(prefers-reduced-motion:reduce)');
-  var io = null, ticking = false, on = false, X = 0, dist = 0;
+  var ticking = false;
 
-  items.forEach(function(li){
-    li.querySelectorAll('ul li').forEach(function(b, i){ b.style.setProperty('--b', i); });
-  });
+  function clamp(x, a, b){ return Math.min(b, Math.max(a, x)); }
 
-  /* vertical timeline (phones, reduced motion, short screens) */
-  function startVertical(){
-    if(!('IntersectionObserver' in window)){
-      items.forEach(function(li){ li.classList.add('in'); });
-      return;
-    }
-    io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, {threshold:.15, rootMargin:'0px 0px -40px 0px'});
-    items.forEach(function(li){ if(!li.classList.contains('in')) io.observe(li); });
-  }
-  function stopVertical(){ if(io){ io.disconnect(); io = null; } }
-
-  /* sideways timeline: vertical scroll drives horizontal movement */
+  /* the line fills to the middle of the screen, cards swing in from alternating sides */
   function render(){
     ticking = false;
-    var r = section.getBoundingClientRect();
-    var t = Math.min(1, Math.max(0, -r.top / dist));
-    /* each job holds still for a while, then glides to the next one */
-    var p = t * (n - 1);
-    var i = Math.min(n - 2, Math.floor(p));
-    var e = Math.min(1, Math.max(0, ((p - i) - .25) / .5));
-    var q = i + e * e * (3 - 2 * e);
-    log.style.transform = 'translate3d(' + (-q * X / (n - 1)) + 'px,0,0)';
-    var first = items[0].offsetLeft;
-    var step = items[1].offsetLeft - first;
-    var fill = first + q * step;
-    log.style.setProperty('--fill', fill + 'px');
-    var f = Math.min(n - 1, Math.floor(q + .5));
-    items.forEach(function(li, k){
-      li.classList.toggle('lit', li.offsetLeft <= fill + 1);
-      li.classList.toggle('focus', k === f);
+    var vh = window.innerHeight;
+    var narrow = window.innerWidth <= 860;
+    fill.style.setProperty('--fill', clamp(vh * .55 - path.getBoundingClientRect().top, 0, path.offsetHeight) + 'px');
+    items.forEach(function(it, i){
+      var r = it.getBoundingClientRect();
+      var card = it.querySelector('.p-card');
+      it.classList.toggle('lit', r.top < vh * .55);
+      if(calm.matches){ card.style.transform = ''; card.style.opacity = ''; return; }
+      var t = clamp((vh * .95 - r.top) / (vh * .3), 0, 1);
+      var side = narrow ? 0 : (i % 2 ? 1 : -1);
+      card.style.transform = 'translateX(' + (side * (1 - t) * 64).toFixed(1) + 'px)';
+      card.style.opacity = (.3 + .7 * t).toFixed(3);
     });
-    count.textContent = (f + 1) + ' / ' + n;
-    bar.style.setProperty('--t', t.toFixed(3));
   }
   function onScroll(){
     if(!ticking){ ticking = true; requestAnimationFrame(render); }
   }
-
-  function enable(){
-    stopVertical();
-    items.forEach(function(li){ li.classList.remove('in'); });
-    section.classList.add('hs-on');
-    X = log.offsetWidth - body.clientWidth + 32;   /* 32 = the side padding of .body-col */
-    var fits = pin.scrollHeight <= window.innerHeight + 1;
-    if(X <= 0 || !fits){ disable(); return; }
-    dist = (n - 1) * 800;
-    section.style.height = (window.innerHeight + dist) + 'px';
-    on = true;
-    window.addEventListener('scroll', onScroll, {passive:true});
-    render();
-  }
-  function disable(){
-    window.removeEventListener('scroll', onScroll);
-    section.classList.remove('hs-on');
-    section.style.height = '';
-    log.style.transform = '';
-    log.style.removeProperty('--fill');
-    items.forEach(function(li){ li.classList.remove('lit', 'focus'); });
-    on = false;
-    startVertical();
-  }
-  function setup(){
-    if(on) disable();
-    if(desktop.matches && !calm.matches) enable(); else if(!io) startVertical();
-  }
-
-  var timer;
-  window.addEventListener('resize', function(){
-    clearTimeout(timer);
-    timer = setTimeout(setup, 150);
-  });
-  setup();
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  render();
 })();
 </script>
 <script>
@@ -1333,6 +1250,45 @@ section.contact{
     if(entries[0].isIntersecting){ box.classList.add('in'); io.disconnect(); }
   }, {threshold:.2, rootMargin:'0px 0px -40px 0px'});
   io.observe(box);
+})();
+</script>
+<script>
+(function(){
+  var section = document.getElementById('about');
+  var venn = document.getElementById('venn');
+  if(!section || !venn) return;
+  var circles = venn.querySelectorAll('.vc');
+  var core = venn.querySelector('.v-core');
+  var rise = section.querySelectorAll('.skill-group, .stat');
+  var calm = window.matchMedia('(prefers-reduced-motion:reduce)');
+  /* where each circle sits when the three are far apart, in % of the diagram width */
+  var apart = [[-24,-16],[24,-16],[0,26]];
+  var ticking = false;
+
+  function clamp(x, a, b){ return Math.min(b, Math.max(a, x)); }
+
+  function render(){
+    ticking = false;
+    var vh = window.innerHeight;
+    var t = calm.matches ? 1 : clamp((vh * .9 - section.getBoundingClientRect().top) / (vh * .7), 0, 1);
+    var w = venn.clientWidth, k = 1 - .64 * t;
+    circles.forEach(function(c, i){
+      c.style.transform = 'translate(-50%,-50%) translate(' + (apart[i][0] * w / 100 * k).toFixed(1) + 'px,' + (apart[i][1] * w / 100 * k).toFixed(1) + 'px)';
+    });
+    core.style.setProperty('--core', clamp((t - .55) / .45, 0, 1).toFixed(3));
+    rise.forEach(function(el){
+      if(calm.matches){ el.style.transform = ''; el.style.opacity = ''; return; }
+      var u = clamp((vh * .98 - el.getBoundingClientRect().top) / (vh * .22), 0, 1);
+      el.style.transform = 'translateY(' + ((1 - u) * 22).toFixed(1) + 'px)';
+      el.style.opacity = (.35 + .65 * u).toFixed(3);
+    });
+  }
+  function onScroll(){
+    if(!ticking){ ticking = true; requestAnimationFrame(render); }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  render();
 })();
 </script>
 <script>
