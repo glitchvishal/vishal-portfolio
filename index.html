@@ -36,6 +36,7 @@
   --on-green-muted:#C3CFC0;
   --tomato-lite:#F39A84;
   --pulse:196,53,28;
+  --heat:#264E37;
   --venn-g:38,78,55;
   --venn-o:150,128,80;
   --venn-ob:#A89466;
@@ -58,6 +59,7 @@
     --green-soft:#21402E;
     --chip-fg:#A9D8BC;
     --pulse:240,105,75;
+    --heat:#7FD1A0;
     --venn-g:120,200,150;
     --venn-o:241,234,219;
     --venn-ob:#8FA394;
@@ -78,6 +80,7 @@
   --green-soft:#21402E;
   --chip-fg:#A9D8BC;
   --pulse:240,105,75;
+    --heat:#7FD1A0;
     --venn-g:120,200,150;
     --venn-o:241,234,219;
     --venn-ob:#8FA394;
@@ -135,22 +138,51 @@ nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
 nav ul a{color:var(--fg);text-decoration:none;font-size:14px}
 nav ul a:hover{color:var(--accent)}
  
-/* hero */
-.hero{
-  display:grid;
-  grid-template-columns:1.18fr .92fr;
-  gap:52px;
-  align-items:center;
-  padding-block:76px 66px;
-}
+/* hero: kinetic name */
+.hero{position:relative;overflow:hidden;padding-block:56px 0}
 .hero>*{min-width:0}
-.hero h1{
-  font-size:clamp(44px,8vw,92px);
-  line-height:.95;
+.hero .k-name{
+  position:relative;z-index:1;
+  margin:4px 0 0;
+  font-size:clamp(40px,13.5vw,176px);
+  line-height:.88;
   font-weight:800;
-  letter-spacing:-.035em;
+  letter-spacing:-.045em;
 }
-.hero h1 em{font-style:normal;color:var(--accent)}
+.k-line{display:block;white-space:nowrap;overflow:hidden;padding-bottom:.16em;margin-bottom:-.1em}
+.k-line em{font-style:normal;color:var(--accent)}
+.k-l{display:inline-block;transition:transform .25s ease,color .25s ease}
+.k-l:hover{color:var(--accent);transform:translateY(-.05em) rotate(-4deg)}
+.hero .role,.k-row,.k-band{position:relative;z-index:1}
+.k-row{display:grid;grid-template-columns:1fr 220px;gap:40px;align-items:center;margin-top:26px}
+.k-badge{position:relative;width:200px;height:200px;justify-self:center}
+.k-badge img{
+  position:absolute;inset:34px;width:132px;height:132px;
+  border-radius:50%;object-fit:cover;object-position:50% 20%;
+  border:3px solid var(--bg);box-shadow:0 0 0 1.5px var(--accent);
+}
+.k-badge svg{position:absolute;inset:0;width:100%;height:100%}
+.k-badge text{font:500 9.6px var(--mono);letter-spacing:.08em;fill:var(--fg);text-transform:uppercase}
+.k-sun{position:absolute;right:-70px;top:-60px;width:300px;height:300px;border-radius:50%;background:var(--accent);opacity:.9}
+.k-blob{position:absolute;left:-90px;bottom:70px;width:280px;height:280px;border-radius:44% 56% 62% 38% / 48% 40% 60% 52%;background:var(--green);opacity:.16}
+.k-band{margin-top:34px;border-block:1px solid var(--line);overflow:hidden;padding-block:12px}
+.k-track{display:flex;gap:28px;width:max-content;font:500 14px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.k-track i{color:var(--accent);font-style:normal}
+@media (prefers-reduced-motion:no-preference){
+  .k-l{animation:kin .9s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i)*45ms)}
+  .k-badge svg{animation:kspin 20s linear infinite}
+  .k-sun{animation:ksun 9s ease-in-out infinite}
+  .k-blob{animation:kblob 14s ease-in-out infinite}
+  .k-track{animation:kmarq 34s linear infinite}
+}
+@media (prefers-reduced-motion:reduce){
+  .k-track{flex-wrap:wrap;width:auto;row-gap:6px}
+}
+@keyframes kin{from{transform:translateY(105%) rotate(6deg)}to{transform:none}}
+@keyframes kspin{to{transform:rotate(360deg)}}
+@keyframes ksun{50%{transform:translate(-16px,12px) scale(1.06)}}
+@keyframes kblob{50%{border-radius:60% 40% 38% 62% / 40% 60% 40% 60%;transform:rotate(18deg) scale(1.08)}}
+@keyframes kmarq{to{transform:translateX(-50%)}}
 .hero .role{
   font-family:var(--mono);
   font-size:14px;
@@ -183,20 +215,45 @@ nav ul a:hover{color:var(--accent)}
 .btn.ghost{background:transparent;color:var(--fg)}
 .btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
  
-/* portrait */
-.portrait{
-  margin:0;
-  width:100%;
-  max-width:400px;
-  justify-self:center;
-  background:var(--green);
-  /* background:var(--accent-soft); */
-  border:1px solid var(--line);
-  border-radius:16px;
-  overflow:hidden;
-  box-shadow:0 18px 40px -24px rgba(20,40,30,.35);
+/* github activity */
+.activity{padding-block:44px 8px}
+.act-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.act-head h2{font-size:clamp(22px,3vw,28px);letter-spacing:-.02em}
+.heat-scroll{overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.heat-box{min-width:760px}
+.heat-months,.heat{display:grid;grid-template-columns:repeat(var(--weeks),minmax(0,1fr));gap:3px}
+.heat-months{margin-bottom:6px;font:12px var(--mono);color:var(--muted);height:16px}
+.heat-months span{white-space:nowrap}
+.heat{grid-template-rows:repeat(7,auto)}
+.heat .c{
+  aspect-ratio:1;border-radius:3px;
+  background:color-mix(in srgb,var(--fg) 9%,var(--bg));
 }
-.portrait img{display:block;width:100%;height:auto}
+.heat .c.l1{background:color-mix(in srgb,var(--heat) 28%,var(--bg))}
+.heat .c.l2{background:color-mix(in srgb,var(--heat) 52%,var(--bg))}
+.heat .c.l3{background:color-mix(in srgb,var(--heat) 88%,var(--bg))}
+.heat .c.l4{background:var(--accent)}
+.heat .c:hover{outline:2px solid var(--fg);outline-offset:1px}
+.act-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px}
+.act-foot p{margin:0;max-width:62ch}
+.act-foot p b{color:var(--accent);font-weight:600}
+.legend{display:flex;align-items:center;gap:5px;font:12px var(--mono);color:var(--muted)}
+.legend i{width:12px;height:12px;border-radius:3px;display:block;background:color-mix(in srgb,var(--fg) 9%,var(--bg))}
+.legend i.l1{background:color-mix(in srgb,var(--heat) 28%,var(--bg))}
+.legend i.l2{background:color-mix(in srgb,var(--heat) 52%,var(--bg))}
+.legend i.l3{background:color-mix(in srgb,var(--heat) 88%,var(--bg))}
+.legend i.l4{background:var(--accent)}
+.legend span{margin-inline:3px}
+.heat-tip{
+  position:fixed;z-index:20;pointer-events:none;opacity:0;transform:translate(-50%,-130%);
+  background:var(--fg);color:var(--bg);font:12px var(--mono);padding:5px 9px;border-radius:6px;white-space:nowrap;
+  transition:opacity .12s ease;
+}
+.heat-tip.on{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+  .js .heat:not(.in) .c{opacity:0;transform:scale(.4)}
+  .heat .c{transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--w)*9ms)}
+}
 
 /* building section */
 .building .flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
@@ -518,7 +575,10 @@ footer{
 }
  
 @media (max-width:860px){
-  .hero{grid-template-columns:1fr;padding-block:48px}
+  .hero{padding-block:40px 0}
+  .k-row{grid-template-columns:1fr;gap:28px}
+  .k-badge{justify-self:start}
+  .k-sun{width:170px;height:170px;right:-70px;top:-70px}
   .about-grid{grid-template-columns:1fr;gap:28px}
   .venn-wrap{position:static;max-width:340px;margin-inline:auto;width:100%}
   .building .flow{grid-template-columns:1fr}
@@ -605,6 +665,7 @@ footer{
 }
 
 /* experience: centre path */
+#experience{overflow-x:clip}
 .path-wrap{position:relative;padding-block:8px 14px}
 .p-line{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--line)}
 .p-fill{position:absolute;left:0;top:0;width:100%;height:var(--fill,0px);background:var(--accent)}
@@ -742,22 +803,47 @@ section.contact{
 </nav>
  
 <header class="hero" id="top">
-  <div>
-    <p class="role">Full-stack &amp; AI product engineer<!-- · <b>● open to opportunities</b> --></p>
-    <h1>Vishal<br>Kumar <em>Singh</em></h1>
-    <p class="lede">I build AI-powered products that turn complex workflows into simple, useful experiences.</p>
-    <p class="sublede">My work spans product thinking, frontend and backend engineering, generative AI, audio, analytics, social publishing, scheduling, and third-party integrations.</p>
- 
-    <div class="cta">
-      <a class="btn" href="#projects">See selected work</a>
-      <a class="btn ghost" href="#contact">Get in touch</a>
+  <span class="k-sun" aria-hidden="true"></span><span class="k-blob" aria-hidden="true"></span>
+  <p class="role">Full-stack &amp; AI product engineer<!-- · <b>● open to opportunities</b> --></p>
+  <h1 class="k-name" aria-label="Vishal Kumar Singh"><span class="k-line"><span class="k-l" style="--i:0" aria-hidden="true">V</span><span class="k-l" style="--i:1" aria-hidden="true">i</span><span class="k-l" style="--i:2" aria-hidden="true">s</span><span class="k-l" style="--i:3" aria-hidden="true">h</span><span class="k-l" style="--i:4" aria-hidden="true">a</span><span class="k-l" style="--i:5" aria-hidden="true">l</span></span><span class="k-line"><span class="k-l" style="--i:6" aria-hidden="true">K</span><span class="k-l" style="--i:7" aria-hidden="true">u</span><span class="k-l" style="--i:8" aria-hidden="true">m</span><span class="k-l" style="--i:9" aria-hidden="true">a</span><span class="k-l" style="--i:10" aria-hidden="true">r</span> <em><span class="k-l" style="--i:11" aria-hidden="true">S</span><span class="k-l" style="--i:12" aria-hidden="true">i</span><span class="k-l" style="--i:13" aria-hidden="true">n</span><span class="k-l" style="--i:14" aria-hidden="true">g</span><span class="k-l" style="--i:15" aria-hidden="true">h</span></em></span></h1>
+
+  <div class="k-row">
+    <div>
+      <p class="lede">I build AI-powered products that turn complex workflows into simple, useful experiences.</p>
+      <p class="sublede">My work spans product thinking, frontend and backend engineering, generative AI, audio, analytics, social publishing, scheduling, and third-party integrations.</p>
+
+      <div class="cta">
+        <a class="btn" href="#projects">See selected work</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+
+    <div class="k-badge">
+      <img src="headshot-badge.jpg" width="132" height="132" alt="Portrait of Vishal Kumar Singh">
+      <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="kring" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs><text><textPath href="#kring" textLength="508" lengthAdjust="spacing">Full-stack &amp; AI product engineer · Full-stack &amp; AI product engineer · </textPath></text></svg>
     </div>
   </div>
- 
-  <figure class="portrait">
-    <img src="headshot.png" width="750" height="900" alt="Portrait of Vishal Kumar Singh in a black suit">
-  </figure>
+
+  <div class="k-band" aria-hidden="true"><div class="k-track"><span>Product thinking</span><i>✦</i><span>Frontend</span><i>✦</i><span>Backend</span><i>✦</i><span>Generative AI</span><i>✦</i><span>Audio</span><i>✦</i><span>Analytics</span><i>✦</i><span>Social publishing</span><i>✦</i><span>Scheduling</span><i>✦</i><span>Integrations</span><i>✦</i><span>Product thinking</span><i>✦</i><span>Frontend</span><i>✦</i><span>Backend</span><i>✦</i><span>Generative AI</span><i>✦</i><span>Audio</span><i>✦</i><span>Analytics</span><i>✦</i><span>Social publishing</span><i>✦</i><span>Scheduling</span><i>✦</i><span>Integrations</span><i>✦</i></div></div>
 </header>
+
+<section id="activity" class="activity" aria-labelledby="actTitle" hidden>
+  <div class="act-head">
+    <h2 id="actTitle">18 months on GitHub</h2>
+    <span class="label" id="actAsOf"></span>
+  </div>
+  <div class="heat-scroll" id="heatScroll">
+    <div class="heat-box">
+      <div class="heat-months" id="heatMonths" aria-hidden="true"></div>
+      <div class="heat" id="heat" role="img"></div>
+    </div>
+  </div>
+  <div class="act-foot">
+    <p id="actSummary"></p>
+    <div class="legend" aria-hidden="true">Fewer <i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> <span>More</span></div>
+  </div>
+  <div class="heat-tip" id="heatTip" aria-hidden="true"></div>
+</section>
 
 <section id="building" class="building">
   <div class="system-card" aria-label="Example product workflow from Pub2Post">
@@ -1315,6 +1401,64 @@ document.getElementById('copy-btn').addEventListener('click', function(){
   }
 });
 </script>
+<script>
+/* GitHub activity heat map: reads github-activity.json (written daily by a GitHub Action) */
+(function(){
+  var sec = document.getElementById('activity');
+  if(!sec || !window.fetch) return;
+  fetch('github-activity.json',{cache:'no-cache'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(d){
+    var counts = d.counts, n = counts.length;
+    if(!n) return;
+    var DAY = 864e5, start = new Date(d.from+'T00:00:00Z'), offset = start.getUTCDay();
+    var weeks = Math.ceil((n+offset)/7);
+    var nz = counts.filter(function(c){return c>0}).sort(function(a,b){return a-b});
+    function q(p){ return nz.length ? nz[Math.min(nz.length-1, Math.floor(p*nz.length))] : 0; }
+    var t1 = q(.4), t2 = q(.7), t3 = q(.9);
+    function level(c){ return c<=0 ? 0 : c<=t1 ? 1 : c<=t2 ? 2 : c<=t3 ? 3 : 4; }
+    var fmt = new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+    var mon = new Intl.DateTimeFormat('en-GB',{month:'short',timeZone:'UTC'});
+    var heat = document.getElementById('heat'), months = document.getElementById('heatMonths');
+    heat.style.setProperty('--weeks',weeks); months.style.setProperty('--weeks',weeks);
+    var cells = '', total = 0, active = 0, lastMonth = -1, lastLabelWeek = -9, labels = '';
+    for(var i=0;i<n;i++){
+      var c = counts[i], idx = i+offset, w = Math.floor(idx/7), row = idx%7, dt = new Date(start.getTime()+i*DAY);
+      total += c; if(c>0) active++;
+      cells += '<span class="c l'+level(c)+'" style="grid-row:'+(row+1)+';grid-column:'+(w+1)+';--w:'+w+'" data-t="'+(c ? c+' contribution'+(c>1?'s':'') : 'No contributions')+' · '+fmt.format(dt)+'"></span>';
+      var m = dt.getUTCMonth();
+      if(m !== lastMonth && dt.getUTCDate() <= 7 + (i===0?31:0)){
+        if(w - lastLabelWeek >= 4){
+          var label = mon.format(dt) + (m===0 ? ' '+dt.getUTCFullYear() : '');
+          labels += '<span style="grid-column:'+(w+1)+'">'+label+'</span>';
+          lastLabelWeek = w;
+        }
+        lastMonth = m;
+      }
+    }
+    heat.innerHTML = cells; months.innerHTML = labels;
+    var nf = new Intl.NumberFormat('en-IN');
+    heat.setAttribute('aria-label','Contribution heat map for the last '+n+' days: '+nf.format(total)+' contributions on '+active+' days');
+    document.getElementById('actAsOf').textContent = 'As of '+fmt.format(new Date(d.to+'T00:00:00Z'));
+    document.getElementById('actSummary').innerHTML = active+' of the last '+n+' days shipping code. <b>'+nf.format(total)+'</b> contributions on GitHub.';
+    sec.hidden = false;
+    var sc = document.getElementById('heatScroll'); sc.scrollLeft = sc.scrollWidth;
+
+    var tip = document.getElementById('heatTip');
+    function show(el, x, y){ tip.textContent = el.getAttribute('data-t'); tip.style.left = x+'px'; tip.style.top = y+'px'; tip.classList.add('on'); }
+    heat.addEventListener('pointermove',function(e){
+      var el = e.target.closest('.c'); if(!el){ tip.classList.remove('on'); return; }
+      var r = el.getBoundingClientRect(); show(el, r.left+r.width/2, r.top);
+    });
+    heat.addEventListener('pointerleave',function(){ tip.classList.remove('on'); });
+    sc.addEventListener('scroll',function(){ tip.classList.remove('on'); },{passive:true});
+
+    if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches){
+      var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ heat.classList.add('in'); io.disconnect(); } }); },{threshold:.2});
+      io.observe(heat);
+    } else heat.classList.add('in');
+  }).catch(function(){ /* no data file yet: the section stays hidden */ });
+})();
+</script>
+
  
 </body>
 </html>
