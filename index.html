@@ -530,14 +530,51 @@ section{padding-block:58px;border-top:1px solid var(--line)}
 .approach h3{font-size:18px;margin:7px 0 5px}
 .approach p{margin:0;color:var(--muted);font-size:14px}
  
-/* education */
+/* education — degree cards */
 .facts{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:22px;
+  gap:16px;
 }
-.facts h3{font-size:18px;font-weight:600;margin:6px 0 4px}
-.facts p{margin:0;color:var(--muted);font-size:15px}
+.facts>div{
+  position:relative;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:22px;
+  overflow:hidden;
+  transition:transform .35s ease,box-shadow .35s ease;
+}
+.facts>div:hover{transform:translateY(-6px);box-shadow:0 24px 40px -28px rgba(20,40,30,.6)}
+.facts>div::after{
+  content:"";position:absolute;right:-30px;top:-30px;
+  width:110px;height:110px;border-radius:50%;
+  background:var(--green-soft);opacity:.7;
+  transition:transform .5s ease;
+}
+.facts>div:hover::after{transform:scale(1.5)}
+.facts>div>*{position:relative;z-index:1}
+.facts .ic{
+  display:block;width:44px;height:44px;margin-bottom:12px;
+  fill:none;stroke:var(--accent);stroke-width:1.7;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+.facts .label{display:block}
+.facts h3{font-size:19px;font-weight:600;line-height:1.25;margin:8px 0 0}
+.facts p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.facts>div:nth-child(3){background:var(--green);color:var(--on-green);border-color:var(--green)}
+.facts>div:nth-child(3) .label,.facts>div:nth-child(3) p{color:var(--on-green-muted)}
+.facts>div:nth-child(3)::after{background:rgba(255,255,255,.08)}
+.facts>div:nth-child(3) .ic{stroke:var(--tomato-lite)}
+.facts .pin-pulse{
+  position:absolute;left:33px;top:33px;width:22px;height:22px;
+  border-radius:50%;border:2px solid var(--tomato-lite);
+  opacity:0;z-index:0;
+}
+@media (prefers-reduced-motion:no-preference){
+  .facts .pin-pulse{animation:pinp 2.4s ease-out infinite}
+}
+@keyframes pinp{0%{transform:scale(.4);opacity:.9}100%{transform:scale(2.6);opacity:0}}
  
 /* contact */
 .contact h2{
@@ -1198,18 +1235,22 @@ section.contact{
  
   <div class="facts">
     <div>
+      <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 9L4 19l20 10 20-10z"/><path d="M12 24v9c0 3 5 6 12 6s12-3 12-6v-9"/><path d="M44 19v12"/></svg>
       <span class="label">2027 – 2029</span>
       <h3>MBA in Generative AI &amp; Product Management</h3>
       <p>Indian Institute of Technology Patna (IIT Patna)</p>
     </div>
 
     <div>
+      <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 9L4 19l20 10 20-10z"/><path d="M12 24v9c0 3 5 6 12 6s12-3 12-6v-9"/><path d="M44 19v12"/></svg>
       <span class="label">2019 – 2023</span>
       <h3>B.Tech, Information Technology</h3>
       <p>Techno India College of Technology, Kolkata</p>
     </div>
   
     <div>
+      <span class="pin-pulse"></span>
+      <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 43c8-9 13-15 13-22a13 13 0 0 0-26 0c0 7 5 13 13 22z"/><circle cx="24" cy="21" r="4.5"/></svg>
       <span class="label">Location</span>
       <h3>India · remote-friendly</h3>
       <p>Experience working with distributed teams in the US and India.</p>
