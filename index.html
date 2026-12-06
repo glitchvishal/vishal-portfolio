@@ -7,11 +7,12 @@
 <meta property="og:title" content="Vishal Kumar Singh · Full-Stack & AI Product Engineer">
 <meta property="og:description" content="Selected work, experience, AI products, and contact information for Vishal Kumar Singh.">
 <title>Vishal Kumar Singh · AI Product Engineer</title>
-<link rel="icon" href="/favicon.ico?v=2" sizes="any">
-<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="icon" href="/favicon.ico?v=3" sizes="any">
+<link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
 <script>document.documentElement.classList.add("js")</script>
-<meta name="theme-color" content="#131C18">
+<meta name="theme-color" content="#F1EADB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11231A" media="(prefers-color-scheme: dark)">
  
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,45 +20,61 @@
  
 <style>
 :root{
-  --bg:#F2F4F1;
-  --surface:#FFFFFF;
-  --fg:#131C18;
-  --muted:#5A6660;
-  --line:#D7DDD8;
-  --accent:#2A55E0;
-  --accent-soft:#E3E9FC;
-  --ok:#1E7A4F;
+  /* oat milk ~60%, forest green ~30%, tomato red ~10% */
+  --bg:#F1EADB;
+  --surface:#F8F3E7;
+  --fg:#1E3A2B;
+  --muted:#5B6B5F;
+  --line:#D8CEB9;
+  --accent:#C4351C;
+  --accent-soft:#F3D9CD;
+  --ok:#2F6B47;
+  --green:#264E37;
+  --green-soft:#DCE3CF;
+  --chip-fg:#264E37;
+  --on-green:#F4EEDF;
+  --on-green-muted:#C3CFC0;
+  --tomato-lite:#F39A84;
+  --pulse:196,53,28;
   --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
   --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
- 
+
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0E1412;
-    --surface:#151D1A;
-    --fg:#E3EAE6;
-    --muted:#93A099;
-    --line:#25302C;
-    --accent:#86A2FF;
-    --accent-soft:#1B2547;
-    --ok:#5FD39A;
+    --bg:#11231A;
+    --surface:#193024;
+    --fg:#F1EADB;
+    --muted:#A5B5A5;
+    --line:#2A4435;
+    --accent:#F0694B;
+    --accent-soft:#3B2822;
+    --ok:#7FD1A0;
+    --green:#2C5A41;
+    --green-soft:#21402E;
+    --chip-fg:#A9D8BC;
+    --pulse:240,105,75;
     color-scheme:dark;
   }
 }
- 
+
 :root[data-theme="dark"]{
-  --bg:#0E1412;
-  --surface:#151D1A;
-  --fg:#E3EAE6;
-  --muted:#93A099;
-  --line:#25302C;
-  --accent:#86A2FF;
-  --accent-soft:#1B2547;
-  --ok:#5FD39A;
+  --bg:#11231A;
+  --surface:#193024;
+  --fg:#F1EADB;
+  --muted:#A5B5A5;
+  --line:#2A4435;
+  --accent:#F0694B;
+  --accent-soft:#3B2822;
+  --ok:#7FD1A0;
+  --green:#2C5A41;
+  --green-soft:#21402E;
+  --chip-fg:#A9D8BC;
+  --pulse:240,105,75;
   color-scheme:dark;
 }
- 
+
 *{box-sizing:border-box}
  
 html{scroll-behavior:smooth}
@@ -163,7 +180,7 @@ nav ul a:hover{color:var(--accent)}
   width:100%;
   max-width:400px;
   justify-self:center;
-  background:var(#0E1412);
+  background:var(--green);
   /* background:var(--accent-soft); */
   border:1px solid var(--line);
   border-radius:16px;
@@ -434,7 +451,7 @@ section{padding-block:58px;border-top:1px solid var(--line)}
 /* education */
 .facts{
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-columns:repeat(4,minmax(0,1fr));
   gap:22px;
 }
 .facts h3{font-size:18px;font-weight:600;margin:6px 0 4px}
@@ -562,8 +579,8 @@ footer{
     to{transform:scale(1)}
   }
   @keyframes pulse{
-    0%{box-shadow:0 0 0 0 rgba(42,85,224,.45)}
-    70%,100%{box-shadow:0 0 0 10px rgba(42,85,224,0)}
+    0%{box-shadow:0 0 0 0 rgba(var(--pulse),.45)}
+    70%,100%{box-shadow:0 0 0 10px rgba(var(--pulse),0)}
   }
 }
 @media (prefers-reduced-motion:no-preference){
@@ -601,6 +618,139 @@ footer{
     transform:scaleX(1);
     transition:transform .8s cubic-bezier(.3,.7,.2,1) calc(var(--i,0)*140ms + 350ms);
   } */
+}
+
+/* experience as a pinned, sideways timeline (desktop only; JS adds .hs-on) */
+.hs-meta{display:none}
+.hs-on{padding-block:0}
+.hs-on .hs-pin{
+  position:sticky;
+  top:0;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  padding-block:24px;
+  overflow:hidden;
+}
+.hs-on .sec-head{margin-top:auto;margin-bottom:22px}
+.hs-on .body-col{
+  display:block;
+  flex-shrink:0;
+  overflow:hidden;
+  margin-inline:-16px;
+  padding:6px 16px 10px;
+}
+.hs-on .body-col>span{display:none}
+.hs-on .log{
+  display:flex;
+  gap:28px;
+  width:max-content;
+  position:relative;
+  padding-top:38px;
+  border-left:0;
+  will-change:transform;
+}
+.hs-on .log::before{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  top:11px;
+  height:2px;
+  background:var(--line);
+}
+.hs-on .log::after{
+  content:"";
+  position:absolute;
+  left:0;
+  top:11px;
+  width:var(--fill,0px);
+  height:2px;
+  background:var(--accent);
+  border-radius:2px;
+}
+.hs-on .log>li,
+.hs-on .log>li:last-child{
+  flex:0 0 clamp(360px,70vw,780px);
+  display:grid;
+  grid-template-columns:190px 1fr;
+  grid-template-rows:auto auto 1fr;
+  column-gap:28px;
+  align-content:start;
+  padding:22px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:14px;
+  opacity:.45;
+  transition:opacity .4s ease,border-color .4s ease,box-shadow .4s ease;
+}
+.hs-on .log>li.focus{
+  opacity:1;
+  border-color:var(--accent);
+  box-shadow:0 18px 36px -22px rgba(20,40,30,.4);
+}
+.hs-on .log>li::before{
+  left:0;
+  top:-33px;
+  background:var(--bg);
+  border-color:var(--muted);
+}
+.hs-on .log>li.lit::before{background:var(--accent);border-color:var(--accent)}
+.hs-on .log>li.now::before{animation:pulse 2.4s ease-out infinite}
+.hs-on .hs-meta{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  margin-top:20px;
+  margin-bottom:auto;
+  font:12px var(--mono);
+  color:var(--muted);
+}
+.hs-count{color:var(--fg);font-variant-numeric:tabular-nums}
+.hs-bar{flex:1;height:2px;background:var(--line);position:relative;overflow:hidden;border-radius:2px}
+.hs-bar i{position:absolute;inset:0 auto 0 0;width:calc(var(--t,0)*100%);background:var(--accent)}
+.hs-hint{white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(var(--pulse),.45)}
+    70%,100%{box-shadow:0 0 0 10px rgba(var(--pulse),0)}
+  }
+}
+
+.hs-on .log>li ul{grid-column:2;grid-row:1 / span 3;max-width:none}
+
+/* palette overrides */
+.chip{background:var(--green-soft);color:var(--chip-fg)}
+.stat strong{color:var(--accent)}
+.hs-on .log>li.focus{
+  background:var(--green);
+  border-color:var(--green);
+  color:var(--on-green);
+}
+.hs-on .log>li.focus .when,
+.hs-on .log>li.focus .at{color:var(--on-green-muted)}
+.hs-on .log>li.focus .at b{color:var(--on-green)}
+.hs-on .log>li.focus .title-link .arrow{color:var(--tomato-lite)}
+section.contact{
+  background:var(--green);
+  color:var(--on-green);
+  border-top:0;
+  border-radius:20px;
+  padding:56px 48px;
+  margin-block:34px 40px;
+}
+.contact .label,
+.contact p,
+.contact #copy-status{color:var(--on-green-muted)}
+.contact .mail{
+  background:rgba(244,238,223,.08);
+  border-color:rgba(244,238,223,.22);
+  color:var(--on-green);
+}
+.contact .btn{background:var(--on-green);border-color:var(--on-green);color:var(--green)}
+.contact .btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (max-width:860px){
+  section.contact{padding:36px 24px}
 }
 </style>
 </head>
@@ -905,7 +1055,8 @@ footer{
   </div>
 </section>
  
-<section id="experience">
+<section id="experience" class="hscroll">
+  <div class="hs-pin">
   <div class="sec-head">
     <span class="label">Experience</span>
     <h2>Where I've worked.</h2>
@@ -915,6 +1066,38 @@ footer{
     <span></span>
  
     <ol class="log">
+      <li>
+        <div class="when">Jan 2023 – May 2023</div>
+        <h3>Frontend Developer</h3>
+        <div class="at"><b>Inspektlabs</b></div>
+        <ul>
+          <li>Built a Flask-based PDF generation flow that improved document generation performance.</li>
+          <li>Collaborated with backend engineers on Python services and SQL-based data storage.</li>
+        </ul>
+      </li>
+
+      <li>
+        <div class="when">Jun 2023 – Oct 2023</div>
+        <h3>Frontend Developer</h3>
+        <div class="at"><b>Cuisine Captain</b></div>
+        <ul>
+          <li>Built a SaaS application for real-time analytics, AI menu planning and demand forecasting.</li>
+          <li>Implemented GenAI-assisted menu creation.</li>
+          <li>Integrated POS and analytics services for operational reporting.</li>
+        </ul>
+      </li>
+
+      <li>
+        <div class="when">Oct 2023 – Oct 2024</div>
+        <h3>Full-Stack Developer</h3>
+        <div class="at"><a class="title-link" href="https://www.joboxhire.com/" target="_blank" rel="noopener"><b>Jobox Hire</b><span class="arrow" aria-hidden="true">↗</span></a> · Bangalore</div>
+        <ul>
+          <li>Built and maintained product features using Next.js, Tailwind CSS, Firebase, tRPC and Prisma.</li>
+          <li>Introduced tRPC for client-server communication and improved development ergonomics.</li>
+          <li>Worked with cross-functional teams to translate business requirements into shipped features.</li>
+        </ul>
+      </li>
+
       <li class="now">
         <div class="when">Oct 2024 – Present</div>
         <h3>Software Developer</h3>
@@ -928,39 +1111,14 @@ footer{
           <li>Contributed across frontend, backend, product requirements, debugging and release validation.</li>
         </ul>
       </li>
- 
-      <li>
-        <div class="when">Oct 2023 – Oct 2024</div>
-        <h3>Full-Stack Developer</h3>
-        <div class="at"><a class="title-link" href="https://www.joboxhire.com/" target="_blank" rel="noopener"><b>Jobox Hire</b><span class="arrow" aria-hidden="true">↗</span></a> · Bangalore</div>
-        <ul>
-          <li>Built and maintained product features using Next.js, Tailwind CSS, Firebase, tRPC and Prisma.</li>
-          <li>Introduced tRPC for client-server communication and improved development ergonomics.</li>
-          <li>Worked with cross-functional teams to translate business requirements into shipped features.</li>
-        </ul>
-      </li>
- 
-      <li>
-        <div class="when">Jun 2023 – Oct 2023</div>
-        <h3>Frontend Developer</h3>
-        <div class="at"><b>Cuisine Captain</b></div>
-        <ul>
-          <li>Built a SaaS application for real-time analytics, AI menu planning and demand forecasting.</li>
-          <li>Implemented GenAI-assisted menu creation.</li>
-          <li>Integrated POS and analytics services for operational reporting.</li>
-        </ul>
-      </li>
- 
-      <li>
-        <div class="when">Jan 2023 – May 2023</div>
-        <h3>Frontend Developer</h3>
-        <div class="at"><b>Inspektlabs</b></div>
-        <ul>
-          <li>Built a Flask-based PDF generation flow that improved document generation performance.</li>
-          <li>Collaborated with backend engineers on Python services and SQL-based data storage.</li>
-        </ul>
-      </li>
     </ol>
+  </div>
+
+  <div class="hs-meta" aria-hidden="true">
+    <span class="hs-count">1 / 4</span>
+    <span class="hs-bar"><i></i></span>
+    <span class="hs-hint">scroll to move through the timeline</span>
+  </div>
   </div>
 </section>
  
@@ -1004,6 +1162,12 @@ footer{
   </div>
  
   <div class="facts">
+    <div>
+      <span class="label">2027 – 2029</span>
+      <h3>MBA in Generative AI and Project Management</h3>
+      <p>Indian Institute of Technology Patna (IIT Patna)</p>
+    </div>
+
     <div>
       <span class="label">2019 – 2023</span>
       <h3>B.Tech, Information Technology</h3>
@@ -1064,37 +1228,99 @@ footer{
 </script>
 <script>
 (function(){
-  var log = document.querySelector('.log');
+  var section = document.getElementById('experience');
+  var pin = section && section.querySelector('.hs-pin');
+  var log = section && section.querySelector('.log');
   if(!log) return;
-  var items = log.querySelectorAll(':scope > li');
+  var body = log.parentNode;
+  var items = Array.prototype.slice.call(log.querySelectorAll(':scope > li'));
+  var count = section.querySelector('.hs-count');
+  var bar = section.querySelector('.hs-bar');
+  var n = items.length;
+  var desktop = window.matchMedia('(min-width:861px)');
+  var calm = window.matchMedia('(prefers-reduced-motion:reduce)');
+  var io = null, ticking = false, on = false, X = 0, dist = 0;
+
   items.forEach(function(li){
-    li.querySelectorAll('ul li').forEach(function(b, n){ b.style.setProperty('--b', n); });
+    li.querySelectorAll('ul li').forEach(function(b, i){ b.style.setProperty('--b', i); });
   });
 
-  if('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(entries){
+  /* vertical timeline (phones, reduced motion, short screens) */
+  function startVertical(){
+    if(!('IntersectionObserver' in window)){
+      items.forEach(function(li){ li.classList.add('in'); });
+      return;
+    }
+    io = new IntersectionObserver(function(entries){
       entries.forEach(function(e){
         if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
       });
     }, {threshold:.15, rootMargin:'0px 0px -40px 0px'});
-    items.forEach(function(li){ io.observe(li); });
-  } else {
-    items.forEach(function(li){ li.classList.add('in'); });
+    items.forEach(function(li){ if(!li.classList.contains('in')) io.observe(li); });
+  }
+  function stopVertical(){ if(io){ io.disconnect(); io = null; } }
+
+  /* sideways timeline: vertical scroll drives horizontal movement */
+  function render(){
+    ticking = false;
+    var r = section.getBoundingClientRect();
+    var t = Math.min(1, Math.max(0, -r.top / dist));
+    /* each job holds still for a while, then glides to the next one */
+    var p = t * (n - 1);
+    var i = Math.min(n - 2, Math.floor(p));
+    var e = Math.min(1, Math.max(0, ((p - i) - .25) / .5));
+    var q = i + e * e * (3 - 2 * e);
+    log.style.transform = 'translate3d(' + (-q * X / (n - 1)) + 'px,0,0)';
+    var first = items[0].offsetLeft;
+    var step = items[1].offsetLeft - first;
+    var fill = first + q * step;
+    log.style.setProperty('--fill', fill + 'px');
+    var f = Math.min(n - 1, Math.floor(q + .5));
+    items.forEach(function(li, k){
+      li.classList.toggle('lit', li.offsetLeft <= fill + 1);
+      li.classList.toggle('focus', k === f);
+    });
+    count.textContent = (f + 1) + ' / ' + n;
+    bar.style.setProperty('--t', t.toFixed(3));
+  }
+  function onScroll(){
+    if(!ticking){ ticking = true; requestAnimationFrame(render); }
   }
 
-  /* scroll-linked fill for the timeline line */
-  var ticking = false;
-  function update(){
-    var r = log.getBoundingClientRect();
-    var p = (window.innerHeight * .6 - r.top) / r.height;
-    log.style.setProperty('--p', Math.min(1, Math.max(0, p)).toFixed(3));
-    ticking = false;
+  function enable(){
+    stopVertical();
+    items.forEach(function(li){ li.classList.remove('in'); });
+    section.classList.add('hs-on');
+    X = log.offsetWidth - body.clientWidth + 32;   /* 32 = the side padding of .body-col */
+    var fits = pin.scrollHeight <= window.innerHeight + 1;
+    if(X <= 0 || !fits){ disable(); return; }
+    dist = (n - 1) * 800;
+    section.style.height = (window.innerHeight + dist) + 'px';
+    on = true;
+    window.addEventListener('scroll', onScroll, {passive:true});
+    render();
   }
-  window.addEventListener('scroll', function(){
-    if(!ticking){ ticking = true; requestAnimationFrame(update); }
-  }, {passive:true});
-  window.addEventListener('resize', update);
-  update();
+  function disable(){
+    window.removeEventListener('scroll', onScroll);
+    section.classList.remove('hs-on');
+    section.style.height = '';
+    log.style.transform = '';
+    log.style.removeProperty('--fill');
+    items.forEach(function(li){ li.classList.remove('lit', 'focus'); });
+    on = false;
+    startVertical();
+  }
+  function setup(){
+    if(on) disable();
+    if(desktop.matches && !calm.matches) enable(); else if(!io) startVertical();
+  }
+
+  var timer;
+  window.addEventListener('resize', function(){
+    clearTimeout(timer);
+    timer = setTimeout(setup, 150);
+  });
+  setup();
 })();
 </script>
 <script>
